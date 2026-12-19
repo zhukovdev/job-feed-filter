@@ -277,6 +277,7 @@ def main():
     messages = [m for m in raw_entries if m.get("type") == "message"]
     dates = [m.get("date", "") for m in messages if m.get("date")]
 
+    date_range = f"{min(dates)} .. {max(dates)}" if dates else "n/a"
     min_date = args.min_date
     kept, stats = filter_messages(messages, min_date)
 
@@ -287,7 +288,7 @@ def main():
     blocks.append(
         f"# Отфильтрованные посты (дата >= {min_date})\n"
         f"# Всего записей в messages: {len(raw_entries)} | type=='message': {len(messages)}\n"
-        f"# Диапазон дат во входном файле: {min(dates)} .. {max(dates)}\n"
+        f"# Диапазон дат во входном файле: {date_range}\n"
         f"# Постов в выбранном периоде (>= {min_date}): {stats['in_date_range']} | Прошло фильтр: {len(kept)}\n"
     )
     for item in kept:
@@ -302,7 +303,7 @@ def main():
 
     print(f"Total entries in messages: {len(raw_entries)}")
     print(f"Total type=='message': {len(messages)}")
-    print(f"Date range: {min(dates)} .. {max(dates)}")
+    print(f"Date range: {date_range}")
     print(f"Used cutoff: {min_date}")
     print("Filter stats:", json.dumps(stats, ensure_ascii=False, indent=2))
     print(f"Saved {len(kept)} posts to {out} ({out.stat().st_size} bytes)")

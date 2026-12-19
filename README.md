@@ -29,7 +29,13 @@ python filter_posts.py --input result.json --output filtered.txt --min-date 2026
 
 Python 3.10 или новее. Внешних библиотек нет.
 
+## Тесты
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Ограничения
 
 - Правила настроены под конкретный профиль поиска работы и русскоязычные каналы.
-- Тестов нет. Выгрузки в репозиторий не добавляйте: в них чужие имена и контакты (`result.json` и `filtered*.txt` исключены в `.gitignore`).
+- Выгрузки в репозиторий не добавляйте: в них чужие имена и контакты (`result.json` и `filtered*.txt` исключены в `.gitignore`).
